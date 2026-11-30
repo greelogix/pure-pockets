@@ -104,26 +104,30 @@ class TransactionEntryView extends GetView<TransactionEntryController> {
                         SizedBox(height: 2.5.h),
 
                         // Income/Expense Toggle
-                        Obx(() => Container(
-                          decoration: BoxDecoration(
-                            color: (controller.isIncome.value ? Colors.green : Colors.red).withOpacity(0.05),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: (controller.isIncome.value ? Colors.green : Colors.red).withOpacity(0.1)),
-                          ),
-                          child: SwitchListTile(
-                            title: Text(
-                              controller.isIncome.value ? 'Income' : 'Expense',
-                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11.sp, color: controller.isIncome.value ? Colors.green[700] : Colors.red[700]),
+                        Obx(() {
+                          final Color accent = controller.isIncome.value ? Colors.green : Colors.red;
+                          return Material(
+                            color: accent.withOpacity(0.05),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                              side: BorderSide(color: accent.withOpacity(0.1)),
                             ),
-                            secondary: Icon(
-                              controller.isIncome.value ? Icons.trending_up_rounded : Icons.trending_down_rounded,
-                              color: controller.isIncome.value ? Colors.green : Colors.red,
+                            clipBehavior: Clip.antiAlias,
+                            child: SwitchListTile(
+                              title: Text(
+                                controller.isIncome.value ? 'Income' : 'Expense',
+                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11.sp, color: controller.isIncome.value ? Colors.green[700] : Colors.red[700]),
+                              ),
+                              secondary: Icon(
+                                controller.isIncome.value ? Icons.trending_up_rounded : Icons.trending_down_rounded,
+                                color: accent,
+                              ),
+                              value: controller.isIncome.value,
+                              onChanged: (v) => controller.isIncome.value = v,
+                              activeColor: Colors.green,
                             ),
-                            value: controller.isIncome.value,
-                            onChanged: (v) => controller.isIncome.value = v,
-                            activeColor: Colors.green,
-                          ),
-                        )),
+                          );
+                        }),
                         SizedBox(height: 2.5.h),
 
                         // Date Selection

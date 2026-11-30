@@ -46,9 +46,12 @@ class GlassCard extends StatelessWidget {
               ),
             ],
           ),
-          child: Padding(
-            padding: padding ?? EdgeInsets.all(4.w),
-            child: child,
+          child: Material(
+            type: MaterialType.transparency,
+            child: Padding(
+              padding: padding ?? EdgeInsets.all(4.w),
+              child: child,
+            ),
           ),
         ),
       ),

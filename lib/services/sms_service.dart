@@ -1,10 +1,17 @@
+import 'dart:io';
 import 'package:get/get.dart';
 import 'package:telephony/telephony.dart';
 
 class SmsService extends GetxService {
   final Telephony telephony = Telephony.instance;
 
+  /// SMS reading is only available on Android. iOS does not allow apps to
+  /// access the SMS inbox, so this service is a no-op there.
+  bool get isSupported => Platform.isAndroid;
+
   Future<SmsService> init() async {
+    if (!isSupported) return this;
+
     bool? permissionsGranted = await telephony.requestSmsPermissions;
     if (permissionsGranted ?? false) {
       telephony.listenIncomingSms(
